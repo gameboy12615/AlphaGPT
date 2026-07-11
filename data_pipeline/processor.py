@@ -1,3 +1,19 @@
+"""[DEPRECATED] 旧版数据清洗处理器。
+
+本模块未被主流程引用。数据清洗逻辑现由 model_core/factors.py 的
+FeatureEngineer 在张量层面完成，不再需要 DataFrame 级别的预处理。
+
+保留此文件仅供参考，后续版本可能移除。
+"""
+
+import warnings
+warnings.warn(
+    "data_pipeline.processor is deprecated and not used in the main pipeline. "
+    "Factor computation is handled by model_core/factors.py.",
+    DeprecationWarning,
+    stacklevel=2,
+)
+
 import pandas as pd
 import numpy as np
 from loguru import logger

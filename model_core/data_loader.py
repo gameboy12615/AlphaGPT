@@ -2,7 +2,7 @@ import pandas as pd
 import torch
 import sqlalchemy
 from .config import ModelConfig
-from .factors import FeatureEngineer
+from .factors import AdvancedFactorEngineer
 
 class CryptoDataLoader:
     def __init__(self):
@@ -11,7 +11,8 @@ class CryptoDataLoader:
         self.raw_data_cache = None
         self.target_ret = None
         self.addresses = []
-        
+        self.factor_engineer = AdvancedFactorEngineer()
+
     def load_data(self, limit_tokens=500):
         print("Loading data from SQL...")
         top_query = f"""
@@ -42,7 +43,7 @@ class CryptoDataLoader:
             'liquidity': to_tensor('liquidity'),
             'fdv': to_tensor('fdv')
         }
-        self.feat_tensor = FeatureEngineer.compute_features(self.raw_data_cache)
+        self.feat_tensor = self.factor_engineer.compute_advanced_features(self.raw_data_cache)
         op = self.raw_data_cache['open']
         t1 = torch.roll(op, -1, dims=1)
         t2 = torch.roll(op, -2, dims=1)

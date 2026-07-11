@@ -1,0 +1,61 @@
+{
+  "id": "703704ef71d946329e70f2c568a2aece",
+  "name": "AlphaGPT 模块补全分析与可行性评估",
+  "overview": "基于 ALPHAGPT_PRINCIPLE_ANALYSIS.md 原理文档，对比当前代码库实现状态，识别需要补全的模块并评估可行性。分析覆盖 5 大模块（data_pipeline / model_core / strategy_manager / execution / dashboard）及基础设施。",
+  "status": "ready",
+  "parts": [
+    "req",
+    "tech",
+    "extensions",
+    "todos"
+  ],
+  "hasConfirmed": false,
+  "todolist": [
+    {
+      "id": "infra-setup",
+      "content": "创建 .env.example 模板、.gitignore、logging_config.py，并为 model_core/data_pipeline/execution/dashboard 补全 __init__.py",
+      "dependencies": [],
+      "status": "pending"
+    },
+    {
+      "id": "train-entry",
+      "content": "创建根目录 train.py 训练入口脚本，集成日志配置",
+      "dependencies": [
+        "infra-setup"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "stub-completion",
+      "content": "补全 DexScreener Provider 的 get_trending_tokens() 和 get_token_history()，补全 rpc_handler.get_token_balance()，标记 fetcher.py 和 processor.py 为 deprecated",
+      "dependencies": [
+        "infra-setup"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "test-framework",
+      "content": "搭建 pytest 测试框架，为 StackVM、FeatureEngineer、MemeBacktest、PortfolioManager 编写单元测试",
+      "dependencies": [
+        "infra-setup"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "advanced-integration",
+      "content": "将 AdvancedFactorEngineer(12维) 集成到训练流程，同步扩展 vocab 和 data_loader，并升级 engine.py 为 Actor-Critic 训练",
+      "dependencies": [
+        "stub-completion"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "jupiter-update",
+      "content": "验证并更新 Jupiter API 端点，确保报价和下单链路可用",
+      "dependencies": [
+        "stub-completion"
+      ],
+      "status": "pending"
+    }
+  ]
+}

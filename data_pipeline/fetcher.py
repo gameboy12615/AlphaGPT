@@ -1,3 +1,20 @@
+"""[DEPRECATED] 旧版 Birdeye 数据抓取器。
+
+本模块已被 data_pipeline/providers/birdeye.py 取代。
+- 旧版返回 8 字段元组，与 db_manager 的 10 字段 schema 不匹配
+- 新版 BirdeyeProvider 返回标准化的 dict 和 10 字段元组
+
+请使用:
+    from data_pipeline.providers.birdeye import BirdeyeProvider
+"""
+
+import warnings
+warnings.warn(
+    "data_pipeline.fetcher is deprecated, use data_pipeline.providers.birdeye.BirdeyeProvider instead.",
+    DeprecationWarning,
+    stacklevel=2,
+)
+
 import aiohttp
 import asyncio
 from datetime import datetime, timedelta

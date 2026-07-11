@@ -10,6 +10,12 @@ FEATURE_NAMES = (
     "FOMO",
     "DEV",
     "LOG_VOL",
+    "VOL_CLUSTER",
+    "MOMENTUM_REV",
+    "REL_STRENGTH",
+    "HL_RANGE",
+    "CLOSE_POS",
+    "VOL_TREND",
 )
 
 

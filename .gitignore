@@ -1,12 +1,20 @@
-# Byte-compiled / optimized / DLL files
+# ==================== 环境与密钥 ====================
+.env
+.env.local
+
+# ==================== 运行时状态文件 ====================
+portfolio_state.json
+best_meme_strategy.json
+training_history.json
+STOP_SIGNAL
+STOPPED
+strategy.log
+
+# ==================== Python ====================
 __pycache__/
 *.py[cod]
 *$py.class
-
-# C extensions
 *.so
-
-# Distribution / packaging
 .Python
 build/
 develop-eggs/
@@ -16,43 +24,34 @@ eggs/
 .eggs/
 lib/
 lib64/
-logs/
 parts/
 sdist/
-tmp/
 var/
 wheels/
 *.egg-info/
 .installed.cfg
 *.egg
 
-# Virtual environments
+# ==================== 虚拟环境 ====================
 venv/
 env/
 ENV/
 .venv/
 
-# IDE
-.vscode/
-.cursor/
+# ==================== IDE ====================
 .idea/
+.vscode/
 *.swp
 *.swo
-*~
 
-# Environment variables
-.env
-.env.local
-
-# Testing
+# ==================== 测试与覆盖率 ====================
 .pytest_cache/
 .coverage
 htmlcov/
-.tox/
 
-# Jupyter Notebook
-.ipynb_checkpoints
+# ==================== 日志 ====================
+*.log
 
-# OS
+# ==================== 系统 ====================
 .DS_Store
 Thumbs.db

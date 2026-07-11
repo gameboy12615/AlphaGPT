@@ -16,7 +16,37 @@ class QuickNodeClient:
             return 0.0
 
     async def get_token_balance(self, mint_address: str):
-        pass
+        """查询指定代币的持仓余额（raw units）。
+
+        Args:
+            mint_address: SPL Token 的 mint 地址
+
+        Returns:
+            int: 持有的原始单位数量（需除以 10**decimals 转为 UI 金额）
+        """
+        from solders.pubkey import Pubkey
+        from solana.rpc.types import TokenAccountOpts
+
+        try:
+            wallet_pubkey = ExecutionConfig.get_payer_keypair().pubkey()
+            mint_pubkey = Pubkey.from_string(mint_address)
+            token_program_id = Pubkey.from_string("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA")
+            opts = TokenAccountOpts(program_id=token_program_id, mint=mint_pubkey)
+
+            resp = await self.client.get_token_accounts_by_owner_json_parsed(
+                wallet_pubkey, opts
+            )
+
+            raw_balance = 0
+            if resp.value:
+                for account_info in resp.value:
+                    amount_str = account_info.account.data.parsed['info']['tokenAmount']['amount']
+                    raw_balance += int(amount_str)
+
+            return raw_balance
+        except Exception as e:
+            logger.error(f"Failed to get token balance for {mint_address}: {e}")
+            return 0
 
     async def send_and_confirm(self, txn, max_retries=3):
         try:
